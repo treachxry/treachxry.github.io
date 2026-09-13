@@ -2,10 +2,10 @@ import {useSync} from "@/composables/useSync";
 import {useTrackBearApi} from "@/composables/useTrackBearApi";
 import {OpenAPIRoute} from "chanfana";
 import {AppContext} from "@/models/AppContext";
-import {StoryDbModel} from "common/models/story/StoryDbModel";
-import {StoryData} from "common/models/story/StoryData";
+import {StoryDbModel} from "bll/models/story/StoryDbModel";
+import {StoryData} from "bll/models/story/StoryData";
 import {TrackBearResponse} from "@/models/TrackBearResponse";
-import {StoryViewModel} from "common/models/story/StoryViewModel";
+import {StoryViewModel} from "bll/models/story/StoryViewModel";
 
 export class Stories extends OpenAPIRoute {
     async handle(c: AppContext) {

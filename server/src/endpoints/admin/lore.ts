@@ -1,6 +1,6 @@
 import {contentJson, OpenAPIRoute} from "chanfana";
 import {AppContext} from "@/models/AppContext";
-import {LoreDbModel} from "common/models/lore/LoreDbModel";
+import {LoreDbModel} from "bll/models/lore/LoreDbModel";
 import {z} from "zod";
 
 export class ReadLore extends OpenAPIRoute {

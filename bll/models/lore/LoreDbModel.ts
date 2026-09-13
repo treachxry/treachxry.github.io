@@ -1,4 +1,4 @@
-import {DbModel} from "../DbModel";
+import {DbModel} from "../story/DbModel";
 
 export interface LoreDbModel extends DbModel {
     key: string

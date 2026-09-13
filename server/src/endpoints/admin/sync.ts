@@ -1,7 +1,7 @@
 import {z} from "zod";
 import {contentJson, OpenAPIRoute} from "chanfana";
 import {AppContext} from "@/models/AppContext";
-import {SyncDbModel} from "common/models/sync/SyncDbModel";
+import {SyncDbModel} from "bll/models/sync/SyncDbModel";
 
 export class ReadSync extends OpenAPIRoute {
     schema = {

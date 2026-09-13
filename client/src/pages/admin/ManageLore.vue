@@ -1,26 +1,14 @@
 <script setup lang="ts">
     import {ref} from "vue";
-    import {gridBuilder} from "common/functions/grid/GridBuilder.ts";
-    import {LoreDbModel} from "common/models/lore/LoreDbModel.ts";
+    import {useGridConfiguration} from "@/composables/useGridConfiguration";
+    import {LoreDbModel} from "bll/models/lore/LoreDbModel.ts";
     import {useApiClient} from "@/composables/useApiClient.ts";
     import AdminSubview from "@/pages/admin/AdminSubview.vue";
-    import GridTable from "@/components/grid/GridTable.vue";
-    import CellTextbox from "@/components/grid/CellTextbox.vue";
-    import CellBoolean from "@/components/grid/CellBoolean.vue";
-    import {IGridEvents} from "common/models/grid/IGridEvents.ts";
+    import {GridTable, IGridEvents} from "@v-grid/vue";
 
     const api = useApiClient();
     const models = ref(await readLore());
-
-    const grid = gridBuilder<LoreDbModel>('Lore', c => {
-        c.column(m => m.id).title('ID').visible(false);
-        c.column(m => m.key).title('Key');
-        c.column(m => m.type).title('Type');
-        c.column(m => m.name).title('Name');
-        c.column(m => m.iconUrl).title('Icon URL');
-        c.column(m => m.content).title('Content').template('CellTextbox');
-        c.column(m => m.isActive).title('Public').template('CellBoolean');
-    });
+    const config = useGridConfiguration<LoreDbModel>('Lore');
 
     async function readLore(): Promise<LoreDbModel[]> {
         const {data} = await api.GET('/api/admin/lore/read', {credentials: 'include'});
@@ -65,10 +53,9 @@
 <template>
     <admin-subview>
         <grid-table
-            :config="grid"
+            :config="config"
             :data="models"
             :events="events"
-            :components="[CellTextbox, CellBoolean]"
         />
     </admin-subview>
 </template>

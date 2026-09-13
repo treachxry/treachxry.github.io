@@ -1,7 +1,7 @@
 import {OpenAPIRoute} from "chanfana";
 import {AppContext} from "@/models/AppContext";
-import {LoreDbModel} from "common/models/lore/LoreDbModel";
-import {LoreViewModel} from "common/models/lore/LoreViewModel";
+import {LoreDbModel} from "bll/models/lore/LoreDbModel";
+import {LoreViewModel} from "bll/models/lore/LoreViewModel";
 
 export class Lore extends OpenAPIRoute {
     async handle(c: AppContext) {

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-    import {StoryViewModel} from "common/models/story/StoryViewModel.ts";
+    import {StoryViewModel} from "bll/models/story/StoryViewModel.ts";
 
     const {story} = defineProps<{
         story: StoryViewModel

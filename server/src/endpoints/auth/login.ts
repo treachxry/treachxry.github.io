@@ -1,8 +1,8 @@
 import {z} from "zod";
 import {contentJson, OpenAPIRoute} from "chanfana";
 import {AppContext} from "@/models/AppContext";
-import {UserDbModel} from "common/models/user/UserDbModel";
-import {LoginResponseModel} from "common/models/user/LoginResponseModel";
+import {UserDbModel} from "bll/models/user/UserDbModel";
+import {LoginResponseModel} from "bll/models/user/LoginResponseModel";
 import {SessionClaims} from "@/models/SessionClaims";
 import {verifyPassword} from "@/functions/password";
 import {signSession} from "@/functions/jwt";

@@ -1,7 +1,7 @@
 import {z} from "zod";
 import {contentJson, OpenAPIRoute} from "chanfana";
 import {AppContext} from "@/models/AppContext";
-import {StoryDbModel} from "common/models/story/StoryDbModel";
+import {StoryDbModel} from "bll/models/story/StoryDbModel";
 
 export class ReadStories extends OpenAPIRoute {
     async handle(c: AppContext) {

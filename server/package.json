@@ -6,7 +6,7 @@
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",
     "types": "wrangler types",
-    "generate-schema": "npx chanfana -o ../common/api/schema.json"
+    "generate-schema": "npx chanfana -o ../bll/api/schema.json"
   },
   "dependencies": {
     "chanfana": "^3.3.0",

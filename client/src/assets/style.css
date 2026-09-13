@@ -1,8 +1,8 @@
 @import "tailwindcss";
 @import "@/assets/stylesheets/theme.css";
 @import "@/assets/stylesheets/base.css";
+@import "@v-grid/vue/dist/vue.css";
 
 @layer components {
     @import "@/assets/stylesheets/components.css";
-    @import "@/assets/stylesheets/grid.css";
 }

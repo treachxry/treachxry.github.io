@@ -1,7 +1,7 @@
 <script setup lang="ts">
     import {computed, ref} from "vue";
     import {useApiClient} from "@/composables/useApiClient.ts";
-    import {LoreViewModel} from "common/models/lore/LoreViewModel"
+    import {LoreViewModel} from "bll/models/lore/LoreViewModel"
     import LoreCard from "@/pages/writing/LoreCard.vue";
 
     const api = useApiClient();

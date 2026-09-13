@@ -1,0 +1,8 @@
+{
+  "name": "bll",
+  "type": "module",
+  "dependencies": {
+    "zod": "^4.4.0",
+    "@v-grid/core": "^0.1.0"
+  }
+}

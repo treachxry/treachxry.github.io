@@ -1,4 +1,4 @@
-import {DbModel} from "../DbModel";
+import {DbModel} from "./DbModel";
 
 export interface StoryDbModel extends DbModel {
     tbID: number

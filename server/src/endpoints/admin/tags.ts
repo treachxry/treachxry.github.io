@@ -1,7 +1,7 @@
 import {z} from "zod";
 import {contentJson, OpenAPIRoute} from "chanfana";
 import {AppContext} from "@/models/AppContext";
-import {TagDbModel} from "common/models/tag/TagDbModel";
+import {TagDbModel} from "bll/models/tag/TagDbModel";
 
 export class ReadTags extends OpenAPIRoute {
     async handle(c: AppContext) {
