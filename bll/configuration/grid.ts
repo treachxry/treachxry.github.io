@@ -21,14 +21,14 @@ function initConfiguration(config: IGridConfigurationManager): void {
         grid.column(m => m.name).title('Name');
     });
 
-    config.addGrid<LoreDbModel>('Lore', c => {
-        c.column(m => m.id).title('ID').visible(false);
-        c.column(m => m.key).title('Key');
-        c.column(m => m.type).title('Type');
-        c.column(m => m.name).title('Name');
-        c.column(m => m.iconUrl).title('Icon URL');
-        c.column(m => m.content).title('Content').template('CellTextbox');
-        c.column(m => m.isActive).title('Public').template('CellBoolean');
+    config.addGrid<LoreDbModel>('Lore', grid => {
+        grid.column(m => m.id).title('ID').visible(false);
+        grid.column(m => m.key).title('Key');
+        grid.column(m => m.type).title('Type');
+        grid.column(m => m.name).title('Name');
+        grid.column(m => m.iconUrl).title('Icon URL');
+        grid.column(m => m.content).title('Content').template('CellTextbox');
+        grid.column(m => m.isActive).title('Public').template('CellBoolean');
     });
 
     config.addGrid<StoryDbModel>('Story', grid => {

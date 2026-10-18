@@ -1,76 +1,44 @@
-export function useRepository<T extends object>(db: D1Database, options: IRepositoryOptions<T>): IRepository<T> {
-    function getTableName(): string {
-        return `[${options.table}]`;
-    }
+import {IQueryRequest, IQueryResult} from "@v-grid/core";
+import {getConfiguration} from "bll/configuration/grid";
+import {getCountRequestSql, getReadRequestSql} from "@/functions/request";
 
-    function getPrimaryKey(): string {
-        return `[${options.primaryKey ?? 'id'}]`;
-    }
+export interface IRepository<TModel> {
+    read(request: IQueryRequest): Promise<IQueryResult<TModel>>
+}
 
-    function getColumnList(): string {
-        if(!options.columnList) {
-            return '*';
+export function useRepository<TModel>(name: string, db: D1Database): IRepository<TModel> {
+    async function read(request: IQueryRequest) {
+        const configuration = getConfiguration();
+        const grid = configuration.getGrid(name);
+
+        if(!grid) {
+            throw new Error(`No configuration named '${name}' exists`);
         }
 
-        return options.columnList.map(x => `[${String(x)}]`).join(', ');
-    }
+        const {sql, parameters} = getReadRequestSql(grid, request);
+        const countSql = getCountRequestSql(grid);
 
-    async function createOrUpdate(model: T): Promise<number> {
-        const values: any[] = Object.values(model);
+        console.log(sql, parameters)
 
-        const result: number | null = await db.prepare(`
-            INSERT INTO ${getTableName()} (${getColumnList()})
-            VALUES (?)
-        `).bind(values).first<number>();
+        const dataQuery = await db
+            .prepare(sql)
+            .bind(...parameters)
+            .all<TModel>();
 
-        return result ?? 0;
-    }
+        const countQuery = await db
+            .prepare(countSql)
+            .all<{total: number}>();
 
-    async function readAll(): Promise<T[]> {
-        const result = await db.prepare(`
-            SELECT ${getColumnList()}
-            FROM ${getTableName()}
-            ${options.whereExpression ? `WHERE ${options.whereExpression}` : ''}
-        `).all<T>();
+        const results: IQueryResult<TModel> = {
+            data: dataQuery.results,
+            total: countQuery.results[0].total,
+            request: request
+        };
 
-        return result.results;
-    }
-
-    async function readOne(id: number): Promise<T | null> {
-        return await db.prepare(`
-            SELECT ${getColumnList()}
-            FROM ${getTableName()}
-            WHERE ${getPrimaryKey()} = ?
-        `).bind(id).first<T>();
-    }
-
-    async function deleteOne(id: number): Promise<number> {
-        const result: number | null = await db.prepare(`
-            DELETE FROM ${getTableName()}
-            WHERE ${getPrimaryKey()} = ?
-        `).bind(id).first<number>();
-
-        return result ?? 0;
+        return results;
     }
 
     return {
-        createOrUpdate,
-        readAll,
-        readOne,
-        deleteOne
+        read
     };
-}
-
-export interface IRepositoryOptions<T extends object> {
-    table: string
-    primaryKey?: string
-    columnList?: (keyof T)[]
-    whereExpression?: string
-}
-
-export interface IRepository<T extends object> {
-    createOrUpdate(model: T): Promise<number>
-    readAll(): Promise<T[]>
-    readOne(id: number): Promise<T | null>
-    deleteOne(id: number): Promise<number>
 }

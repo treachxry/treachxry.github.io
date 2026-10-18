@@ -2,21 +2,25 @@ import {z} from "zod";
 import {contentJson, OpenAPIRoute} from "chanfana";
 import {AppContext} from "@/models/AppContext";
 import {StoryDbModel} from "bll/models/story/StoryDbModel";
+import {IQueryRequest, IQueryResult} from "@v-grid/core";
+import {IRepository, useRepository} from "@/composables/useRepository";
+import {requestSchema} from "@/functions/schemas";
 
 export class ReadStories extends OpenAPIRoute {
+    schema = {
+        request: {
+            body: contentJson(requestSchema)
+        }
+    }
+
     async handle(c: AppContext) {
-        const result = await c.env.profile.prepare(`
-            SELECT *
-            FROM [Story]
-        `).all<StoryDbModel>();
+        const {body} = await this.getValidatedData<typeof this.schema>();
+        const request: IQueryRequest = body as IQueryRequest;
 
-        const res = result.results;
+        const repo: IRepository<StoryDbModel> = useRepository('Story', c.env.profile);
+        const results: IQueryResult<StoryDbModel> = await repo.read(request);
 
-        res.forEach(r => {
-            r.isActive = Boolean(r.isActive);
-        })
-
-        return c.json(res);
+        return c.json(results);
     }
 }
 

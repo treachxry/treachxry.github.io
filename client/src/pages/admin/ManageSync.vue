@@ -1,25 +1,32 @@
 <script setup lang="ts">
-    import {ref} from "vue";
+    import {IQueryRequest, IQueryResult} from "@v-grid/core";
+    import {GridTable, IGridEvents} from "@v-grid/vue";
     import {useGridConfiguration} from "@/composables/useGridConfiguration";
     import {useApiClient} from "@/composables/useApiClient.ts";
     import {SyncDbModel} from "bll/models/sync/SyncDbModel"
     import AdminSubview from "@/pages/admin/AdminSubview.vue";
-    import {GridTable, IGridEvents} from "@v-grid/vue";
 
     const api = useApiClient();
+    const config = useGridConfiguration('Sync');
 
-    const {data} = await api.GET('/api/admin/sync/read-all', {credentials: 'include'});
-    const models = ref(data as SyncDbModel[]);
-    const config = useGridConfiguration<SyncDbModel>('Sync');
+    async function readSync(request: IQueryRequest): Promise<IQueryResult<SyncDbModel>> {
+        const {data} = await api.POST('/api/admin/sync/read-all', {
+            credentials: 'include',
+            body: request
+        });
 
-    const events: IGridEvents<SyncDbModel> = {};
+        return data as IQueryResult<SyncDbModel>;
+    }
+
+    const events: IGridEvents<SyncDbModel> = {
+        read: readSync
+    };
 </script>
 
 <template>
     <admin-subview>
         <grid-table
             :config="config"
-            :data="models"
             :events="events"
         />
     </admin-subview>

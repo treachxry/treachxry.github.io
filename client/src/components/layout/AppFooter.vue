@@ -19,6 +19,8 @@
         <template v-if="username">
             <router-link to="/admin" class="link">Dashboard</router-link>
             <span>|</span>
+            <span>Logged in as {{username}}</span>
+            <span>-</span>
             <button class="link" @click="logoutUser">Logout</button>
         </template>
         <router-link v-else to="/login" class="link">Login</router-link>

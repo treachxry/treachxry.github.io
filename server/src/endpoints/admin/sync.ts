@@ -2,33 +2,26 @@ import {z} from "zod";
 import {contentJson, OpenAPIRoute} from "chanfana";
 import {AppContext} from "@/models/AppContext";
 import {SyncDbModel} from "bll/models/sync/SyncDbModel";
+import {requestSchema} from "@/functions/schemas";
+import {IQueryRequest, IQueryResult} from "@v-grid/core";
+import {IRepository, useRepository} from "@/composables/useRepository";
+import {StoryDbModel} from "bll/models/story/StoryDbModel";
 
 export class ReadSync extends OpenAPIRoute {
     schema = {
-        response: {
-            "200": {
-                body: {
-                    ...contentJson(z.object({
-                        id: z.number(),
-                        key: z.string(),
-                        lastSuccess: z.number().optional(),
-                        lastAttempt: z.number().optional(),
-                        error: z.string().optional(),
-                        interval: z.number().optional(),
-                        isActive: z.boolean()
-                    }))
-                }
-            }
+        request: {
+            body: contentJson(requestSchema)
         }
-    };
+    }
 
     async handle(c: AppContext) {
-        const result = await c.env.profile.prepare(`
-            SELECT *
-            FROM [Sync]
-        `).all<SyncDbModel>();
+        const {body} = await this.getValidatedData<typeof this.schema>();
+        const request: IQueryRequest = body as IQueryRequest;
 
-        return c.json(result.results);
+        const repo: IRepository<StoryDbModel> = useRepository('Sync', c.env.profile);
+        const results: IQueryResult<StoryDbModel> = await repo.read(request);
+
+        return c.json(results);
     }
 }
 

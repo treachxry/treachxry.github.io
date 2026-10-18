@@ -56,10 +56,7 @@
                             "def": {
                               "type": "string"
                             },
-                            "type": "string",
-                            "format": null,
-                            "minLength": null,
-                            "maxLength": null
+                            "type": "string"
                           }
                         },
                         "type": "nullable"
@@ -86,122 +83,68 @@
       }
     },
     "/api/admin/sync/read-all": {
-      "get": {
-        "response": {
-          "200": {
-            "body": {
-              "content": {
-                "application/json": {
-                  "schema": {
-                    "def": {
+      "post": {
+        "operationId": "post_ReadSync",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "page": {
+                    "type": "number"
+                  },
+                  "pageSize": {
+                    "type": "number"
+                  },
+                  "filters": {
+                    "type": "array",
+                    "items": {
                       "type": "object",
-                      "shape": {
-                        "id": {
-                          "def": {
-                            "type": "number",
-                            "checks": []
-                          },
-                          "type": "number",
-                          "minValue": null,
-                          "maxValue": null,
-                          "isInt": false,
-                          "isFinite": true,
-                          "format": null
+                      "properties": {
+                        "name": {
+                          "type": "string"
                         },
-                        "key": {
-                          "def": {
-                            "type": "string"
-                          },
-                          "type": "string",
-                          "format": null,
-                          "minLength": null,
-                          "maxLength": null
-                        },
-                        "lastSuccess": {
-                          "def": {
-                            "type": "optional",
-                            "innerType": {
-                              "def": {
-                                "type": "number",
-                                "checks": []
-                              },
-                              "type": "number",
-                              "minValue": null,
-                              "maxValue": null,
-                              "isInt": false,
-                              "isFinite": true,
-                              "format": null
-                            }
-                          },
-                          "type": "optional"
-                        },
-                        "lastAttempt": {
-                          "def": {
-                            "type": "optional",
-                            "innerType": {
-                              "def": {
-                                "type": "number",
-                                "checks": []
-                              },
-                              "type": "number",
-                              "minValue": null,
-                              "maxValue": null,
-                              "isInt": false,
-                              "isFinite": true,
-                              "format": null
-                            }
-                          },
-                          "type": "optional"
-                        },
-                        "error": {
-                          "def": {
-                            "type": "optional",
-                            "innerType": {
-                              "def": {
-                                "type": "string"
-                              },
-                              "type": "string",
-                              "format": null,
-                              "minLength": null,
-                              "maxLength": null
-                            }
-                          },
-                          "type": "optional"
-                        },
-                        "interval": {
-                          "def": {
-                            "type": "optional",
-                            "innerType": {
-                              "def": {
-                                "type": "number",
-                                "checks": []
-                              },
-                              "type": "number",
-                              "minValue": null,
-                              "maxValue": null,
-                              "isInt": false,
-                              "isFinite": true,
-                              "format": null
-                            }
-                          },
-                          "type": "optional"
-                        },
-                        "isActive": {
-                          "def": {
-                            "type": "boolean"
-                          },
-                          "type": "boolean"
+                        "value": {},
+                        "type": {
+                          "type": "string"
                         }
-                      }
-                    },
-                    "type": "object"
+                      },
+                      "required": [
+                        "name",
+                        "type"
+                      ]
+                    }
+                  },
+                  "sorts": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string"
+                        },
+                        "direction": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "name",
+                        "direction"
+                      ]
+                    }
                   }
-                }
+                },
+                "required": [
+                  "page",
+                  "pageSize",
+                  "filters",
+                  "sorts"
+                ]
               }
             }
           }
         },
-        "operationId": "get_ReadSync",
         "responses": {
           "200": {
             "description": "Successful response",
@@ -259,9 +202,69 @@
         }
       }
     },
-    "/api/admin/lore/read": {
-      "get": {
-        "operationId": "get_ReadLore",
+    "/api/admin/lore/read-all": {
+      "post": {
+        "operationId": "post_ReadLore",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "page": {
+                    "type": "number"
+                  },
+                  "pageSize": {
+                    "type": "number"
+                  },
+                  "filters": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string"
+                        },
+                        "value": {},
+                        "type": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "name",
+                        "type"
+                      ]
+                    }
+                  },
+                  "sorts": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string"
+                        },
+                        "direction": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "name",
+                        "direction"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "page",
+                  "pageSize",
+                  "filters",
+                  "sorts"
+                ]
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
             "description": "Successful response",
@@ -444,8 +447,68 @@
       }
     },
     "/api/admin/story/read-all": {
-      "get": {
-        "operationId": "get_ReadStories",
+      "post": {
+        "operationId": "post_ReadStories",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "page": {
+                    "type": "number"
+                  },
+                  "pageSize": {
+                    "type": "number"
+                  },
+                  "filters": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string"
+                        },
+                        "value": {},
+                        "type": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "name",
+                        "type"
+                      ]
+                    }
+                  },
+                  "sorts": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string"
+                        },
+                        "direction": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "name",
+                        "direction"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "page",
+                  "pageSize",
+                  "filters",
+                  "sorts"
+                ]
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
             "description": "Successful response",
@@ -539,8 +602,68 @@
       }
     },
     "/api/admin/tag/read-all": {
-      "get": {
-        "operationId": "get_ReadTags",
+      "post": {
+        "operationId": "post_ReadTags",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "page": {
+                    "type": "number"
+                  },
+                  "pageSize": {
+                    "type": "number"
+                  },
+                  "filters": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string"
+                        },
+                        "value": {},
+                        "type": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "name",
+                        "type"
+                      ]
+                    }
+                  },
+                  "sorts": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string"
+                        },
+                        "direction": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "name",
+                        "direction"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "page",
+                  "pageSize",
+                  "filters",
+                  "sorts"
+                ]
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
             "description": "Successful response",
@@ -644,10 +767,7 @@
                         "def": {
                           "type": "string"
                         },
-                        "type": "string",
-                        "format": null,
-                        "minLength": null,
-                        "maxLength": null
+                        "type": "string"
                       }
                     }
                   },
@@ -674,10 +794,7 @@
                         "def": {
                           "type": "string"
                         },
-                        "type": "string",
-                        "format": null,
-                        "minLength": null,
-                        "maxLength": null
+                        "type": "string"
                       }
                     }
                   },

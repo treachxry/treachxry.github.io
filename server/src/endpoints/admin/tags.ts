@@ -1,16 +1,26 @@
 import {z} from "zod";
 import {contentJson, OpenAPIRoute} from "chanfana";
 import {AppContext} from "@/models/AppContext";
-import {TagDbModel} from "bll/models/tag/TagDbModel";
+import {requestSchema} from "@/functions/schemas";
+import {IQueryRequest, IQueryResult} from "@v-grid/core";
+import {IRepository, useRepository} from "@/composables/useRepository";
+import {StoryDbModel} from "bll/models/story/StoryDbModel";
 
 export class ReadTags extends OpenAPIRoute {
-    async handle(c: AppContext) {
-        const result = await c.env.profile.prepare(`
-            SELECT *
-            FROM [Tag]
-        `).all<TagDbModel>();
+    schema = {
+        request: {
+            body: contentJson(requestSchema)
+        }
+    }
 
-        return c.json(result.results);
+    async handle(c: AppContext) {
+        const {body} = await this.getValidatedData<typeof this.schema>();
+        const request: IQueryRequest = body as IQueryRequest;
+
+        const repo: IRepository<StoryDbModel> = useRepository('Tag', c.env.profile);
+        const results: IQueryResult<StoryDbModel> = await repo.read(request);
+
+        return c.json(results);
     }
 }
 

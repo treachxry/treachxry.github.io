@@ -28,7 +28,7 @@ const routes: RouteRecordRaw[] = [
         children: [
             {
                 path: '',
-                component: () => import("@/pages/admin/Admin.vue"),
+                redirect: 'stories'
             },
             {
                 path: 'sync',

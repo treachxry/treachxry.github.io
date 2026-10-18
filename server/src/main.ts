@@ -9,6 +9,7 @@ import {ReadSync, UpdateSync} from "@/endpoints/admin/sync";
 import {DeleteLore, ReadLore, CreateLore, UpdateLore} from "@/endpoints/admin/lore";
 import {DeleteStory, ReadStories, UpdateStory} from "@/endpoints/admin/story";
 import {DeleteTag, ReadTags, CreateOrUpdateTag} from "@/endpoints/admin/tags";
+import {AppContext} from "@/models/AppContext";
 
 const app = createApp();
 
@@ -37,19 +38,19 @@ function createAdminRouter() {
     router
         .get('/me', Me)
 
-        .get('/sync/read-all', ReadSync)
+        .post('/sync/read-all', ReadSync)
         .post('/sync/create-or-update', UpdateSync)
 
-        .get('/lore/read', ReadLore)
+        .post('/lore/read-all', ReadLore)
         .post('/lore/create', CreateLore)
         .post('/lore/update', UpdateLore)
         .post('/lore/delete', DeleteLore)
 
-        .get('/story/read-all', ReadStories)
+        .post('/story/read-all', ReadStories)
         .post('/story/update', UpdateStory)
         .post('/story/delete', DeleteStory)
 
-        .get('/tag/read-all', ReadTags)
+        .post('/tag/read-all', ReadTags)
         .post('/tag/create-or-update', CreateOrUpdateTag)
         .post('/tag/delete', DeleteTag)
 

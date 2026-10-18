@@ -59,9 +59,9 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["get_ReadSync"];
+        get?: never;
         put?: never;
-        post?: never;
+        post: operations["post_ReadSync"];
         delete?: never;
         options?: never;
         head?: never;
@@ -84,16 +84,16 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/admin/lore/read": {
+    "/api/admin/lore/read-all": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        get: operations["get_ReadLore"];
+        get?: never;
         put?: never;
-        post?: never;
+        post: operations["post_ReadLore"];
         delete?: never;
         options?: never;
         head?: never;
@@ -155,9 +155,9 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["get_ReadStories"];
+        get?: never;
         put?: never;
-        post?: never;
+        post: operations["post_ReadStories"];
         delete?: never;
         options?: never;
         head?: never;
@@ -203,9 +203,9 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["get_ReadTags"];
+        get?: never;
         put?: never;
-        post?: never;
+        post: operations["post_ReadTags"];
         delete?: never;
         options?: never;
         head?: never;
@@ -348,14 +348,30 @@ export interface operations {
             };
         };
     };
-    get_ReadSync: {
+    post_ReadSync: {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        requestBody?: never;
+        requestBody?: {
+            content: {
+                "application/json": {
+                    page: number;
+                    pageSize: number;
+                    filters: {
+                        name: string;
+                        value?: unknown;
+                        type: string;
+                    }[];
+                    sorts: {
+                        name: string;
+                        direction: string;
+                    }[];
+                };
+            };
+        };
         responses: {
             /** @description Successful response */
             200: {
@@ -397,14 +413,30 @@ export interface operations {
             };
         };
     };
-    get_ReadLore: {
+    post_ReadLore: {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        requestBody?: never;
+        requestBody?: {
+            content: {
+                "application/json": {
+                    page: number;
+                    pageSize: number;
+                    filters: {
+                        name: string;
+                        value?: unknown;
+                        type: string;
+                    }[];
+                    sorts: {
+                        name: string;
+                        direction: string;
+                    }[];
+                };
+            };
+        };
         responses: {
             /** @description Successful response */
             200: {
@@ -507,14 +539,30 @@ export interface operations {
             };
         };
     };
-    get_ReadStories: {
+    post_ReadStories: {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        requestBody?: never;
+        requestBody?: {
+            content: {
+                "application/json": {
+                    page: number;
+                    pageSize: number;
+                    filters: {
+                        name: string;
+                        value?: unknown;
+                        type: string;
+                    }[];
+                    sorts: {
+                        name: string;
+                        direction: string;
+                    }[];
+                };
+            };
+        };
         responses: {
             /** @description Successful response */
             200: {
@@ -581,14 +629,30 @@ export interface operations {
             };
         };
     };
-    get_ReadTags: {
+    post_ReadTags: {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        requestBody?: never;
+        requestBody?: {
+            content: {
+                "application/json": {
+                    page: number;
+                    pageSize: number;
+                    filters: {
+                        name: string;
+                        value?: unknown;
+                        type: string;
+                    }[];
+                    sorts: {
+                        name: string;
+                        direction: string;
+                    }[];
+                };
+            };
+        };
         responses: {
             /** @description Successful response */
             200: {

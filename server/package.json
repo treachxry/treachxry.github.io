@@ -9,6 +9,7 @@
     "generate-schema": "npx chanfana -o ../bll/api/schema.json"
   },
   "dependencies": {
+    "@v-grid/core": "^0.3.0",
     "chanfana": "^3.3.0",
     "hono": "^4.12.0",
     "zod": "^4.4.0"

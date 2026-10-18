@@ -28,3 +28,11 @@
     --font-mono: "VT323", monospace;
     --font-title: "PixelArmy", "VT323", monospace;
 }
+
+.v-grid {
+    --color-base: var(--color-base-200);
+    --color-base-content: oklch(90% 0.04 310);
+    --color-highlight: var(--color-secondary);
+    --color-highlight-content: var(--color-secondary-content);
+    --color-dirty: var(--color-yellow-500);
+}

@@ -18,7 +18,7 @@
             const response = await auth.login(username.value, password.value);
 
             if(response.ok) {
-                router.push((route.query.returnUrl as string) || '/');
+                router.push((route.query.returnUrl as string) || '/admin');
             }
             else {
                 error.value = response.error;
