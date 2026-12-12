@@ -1,1 +1,0 @@
-import{T as e,c as t,h as n,l as r,y as i}from"./index-yDAmAkSd.js";import{t as a}from"./LayoutPages-he9Uk5gE.js";var o=n({__name:`Blog`,setup(n){return(n,o)=>(i(),r(a,null,{default:e(()=>[...o[0]||=[t(`div`,null,[t(`h2`,{class:`section-title`},`Latest posts`),t(`div`,{class:`section-body`},` Nothing here yet :( `)],-1)]]),_:1}))}});export{o as default};

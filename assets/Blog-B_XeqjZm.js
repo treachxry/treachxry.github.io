@@ -1,0 +1,1 @@
+import{E as e,b as t,g as n,l as r,u as i}from"./index-DLUONR4G.js";import{t as a}from"./LayoutPages-CKV5sOn2.js";var o=n({__name:`Blog`,setup(n){return(n,o)=>(t(),i(a,null,{default:e(()=>[...o[0]||=[r(`div`,null,[r(`h2`,{class:`section-title`},`Latest posts`),r(`div`,{class:`section-body`},` Nothing here yet :( `)],-1)]]),_:1}))}});export{o as default};
