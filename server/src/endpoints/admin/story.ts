@@ -3,8 +3,9 @@ import {contentJson, OpenAPIRoute} from "chanfana";
 import {AppContext} from "@/models/AppContext";
 import {StoryDbModel} from "bll/models/story/StoryDbModel";
 import {IQueryRequest, IQueryResult} from "@v-grid/core";
-import {IRepository, useRepository} from "@/composables/useRepository";
+import {IRepository, RepositoryBase} from "@/repositories/RepositoryBase";
 import {requestSchema} from "@/functions/schemas";
+import {getConfiguration} from "bll/configuration/grid";
 
 export class ReadStories extends OpenAPIRoute {
     schema = {
@@ -17,7 +18,7 @@ export class ReadStories extends OpenAPIRoute {
         const {body} = await this.getValidatedData<typeof this.schema>();
         const request: IQueryRequest = body as IQueryRequest;
 
-        const repo: IRepository<StoryDbModel> = useRepository('Story', c.env.profile);
+        const repo: IRepository<StoryDbModel> = new RepositoryBase(getConfiguration().getGrid('Story')!, c.env.profile);
         const results: IQueryResult<StoryDbModel> = await repo.read(request);
 
         return c.json(results);

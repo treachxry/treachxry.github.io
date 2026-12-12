@@ -1,5 +1,4 @@
 <script setup lang="ts">
-    import StorySection from "@/pages/writing/StorySection.vue";
     import ErrorBoundary from "@/components/ui/ErrorBoundary.vue";
     import ErrorPanel from "@/components/ui/ErrorPanel.vue";
 </script>
@@ -8,13 +7,9 @@
     <error-boundary>
         <transition>
             <suspense timeout="0">
-                <story-section/>
+                <slot/>
                 <template #fallback>
-                    <div class="grid gap-4">
-                        <div class="h-160 flex items-center justify-center animate-pulse">
-                            Loading stories...
-                        </div>
-                    </div>
+                    <slot name="fallback"/>
                 </template>
             </suspense>
         </transition>

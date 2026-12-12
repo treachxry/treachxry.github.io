@@ -1,4 +1,6 @@
 <script setup lang="ts">
+    import LayoutPages from "@/components/layout/LayoutPages.vue";
+
     const links = [
         {
             url: 'https://bsky.app/profile/layer.industries',
@@ -36,27 +38,18 @@
 </script>
 
 <template>
-    <div class="flex flex-col gap-4">
-        <div class="card">
+    <layout-pages>
+        <div>
             <h2 class="section-title">My drawings</h2>
-
             <div class="section-body">
                 <p>Coming soon...</p>
                 <p>I've only done tiny bits of digital art so very much a complete beginner. I'll post my stuff here after I improve a bit more. For now, I shall recommend you to check out a few other artists who inspire me:</p>
-                <p class="link-list grid md:grid-cols-2 justify-start">
+                <p class="link-container-left grid md:grid-cols-2 justify-start text-primary">
                     <span v-for="link in links">
-                        <a :href="link.url" target="_blank" class="py-1 link">{{link.name}}</a>
+                        <a :href="link.url" target="_blank" class="nav-link">> {{link.name}}</a>
                     </span>
                 </p>
             </div>
         </div>
-    </div>
+    </layout-pages>
 </template>
-
-<style scoped>
-    @import "@/assets/style.css";
-
-    .link-list a:before {
-        content: '> ';
-    }
-</style>

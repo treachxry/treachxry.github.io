@@ -1,6 +1,6 @@
 html {
     @apply text-base font-mono tracking-[0.075em] leading-snug;
-    @apply bg-base-200 text-base-content;
+    @apply from-base-200 to-base-300 bg-linear-180 text-base-content;
 }
 
 html, body, #app {
@@ -11,10 +11,12 @@ h1, h2, h3, h4, h5, h6 {
     @apply font-title;
 }
 
-a {
-    &:focus-visible {
-        @apply outline-current outline-1;
-    }
+ul li::before {
+    content: '> ';
+}
+
+a:focus-visible {
+    @apply outline-current outline-1;
 }
 
 * {

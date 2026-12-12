@@ -47,7 +47,7 @@
 </template>
 
 <style>
-    @import "@/assets/style.css";
+    @reference "@/assets/style.css";
 
     .preview-image {
         @apply size-25 absolute inset-4 overflow-hidden rounded-xl overflow-y-auto;

@@ -1,9 +1,9 @@
-<script lang="ts" setup>
+<script setup lang="ts">
     import Avatar from "@/assets/images/avatar.png";
 </script>
 
 <template>
-    <div class="h-40 flex items-center overflow-hidden bg-linear-90 from-primary to-secondary text-primary-content">
+    <div class="h-40 flex items-center overflow-hidden xs:border-2 bg-primary/10 border-primary/30 text-primary">
         <img
             :src="Avatar"
             alt="Profile picture"
@@ -14,7 +14,7 @@
                 treachxry
             </h1>
             <div class="text-base sm:text-lg">
-                <p>Kinky smut writer, latex/bodysuit enthusiast. Potentially a programmer.</p>
+                <p>Kinky smut writer, beginner artist, latex and bodysuit enjoyer.</p>
             </div>
         </div>
     </div>

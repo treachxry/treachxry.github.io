@@ -1,6 +1,6 @@
 <script setup lang="ts" generic="T">
     import {computed, ref} from "vue";
-    import PageButton from "@/components/ui/PageButton.vue";
+    import PaginationButton from "@/components/ui/PaginationButton.vue";
 
     const {data, pageSize = 10, disabled = false} = defineProps<{
         data: T[],
@@ -77,7 +77,7 @@
         <div v-if="!disabled" class="flex items-center justify-between gap-4" v-bind="$attrs">
             <div class="flex items-center gap-1.5">
                 <template v-for="(i, index) in displayedPages">
-                    <page-button
+                    <pagination-button
                         @click="goToPage(i)"
                         :label="i"
                         :active="i === currentPage"

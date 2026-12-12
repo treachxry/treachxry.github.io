@@ -1,24 +1,12 @@
-.link {
-    @apply transition-all underline decoration-transparent outline-transparent;
-
-    &:hover {
-        @apply opacity-80 decoration-current;
-    }
-
-    &:focus-visible {
-        @apply opacity-80;
-    }
-}
-
 .card {
-    @apply p-4 bg-base-300 min-h-lh rounded-xl;
+    @apply p-4 bg-primary/10 border-2 border-primary/30;
 }
 
 .button {
     @apply border border-base-content/20 px-4 py-1 bg-base-300 rounded-sm transition-all outline-0;
 
     &:hover, &:focus-visible {
-        @apply border-secondary bg-base-200;
+        @apply border-primary bg-base-200;
     }
 }
 
@@ -30,14 +18,46 @@
     }
 }
 
-.section-link {
-    @apply inline-flex items-center font-semibold;
+.section-body {
+    @apply flex flex-col gap-3;
+}
 
-    > img {
-        @apply h-lh py-0.5 me-2;
+.nav-link {
+    @apply select-none flex gap-3 px-3 h-10 items-center transition-all text-nowrap cursor-pointer;
+
+    img, svg {
+        @apply p-0.5 w-[1lh];
+    }
+
+    &:hover {
+        @apply opacity-80;
     }
 }
 
-.section-body {
-    @apply flex flex-col gap-2;
+@utility link-container-left {
+    @apply flex flex-col;
+
+    .nav-link:hover {
+        @apply translate-x-1 translate-y-0;
+    }
+}
+
+@utility link-container-right {
+    @apply flex flex-col;
+
+    .nav-link {
+        @apply flex-row-reverse;
+    }
+
+    .nav-link:hover {
+        @apply -translate-x-1 translate-y-0;
+    }
+}
+
+@utility link-container-top {
+    @apply flex flex-row justify-center items-center;
+
+    .nav-link:hover {
+        @apply translate-y-0.5 translate-x-0;
+    }
 }

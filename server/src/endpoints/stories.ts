@@ -25,7 +25,7 @@ export class Stories extends OpenAPIRoute {
                     WHERE TS.[StoryID] = S.[ID]
                 ) AS [tagsJson]
             FROM [Story] S
-            WHERE S.[isActive] = 1
+            WHERE S.[isActive] = 1 AND S.[phase] != 'finished'
         `).all<any>();
 
         const results: StoryViewModel[] =  query.results.map(m => ({

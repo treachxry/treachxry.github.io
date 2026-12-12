@@ -2,7 +2,4 @@
 @import "@v-grid/vue/style.css";
 @import "@/assets/stylesheets/theme.css";
 @import "@/assets/stylesheets/base.css";
-
-@layer components {
-    @import "@/assets/stylesheets/components.css";
-}
+@import "@/assets/stylesheets/components.css";

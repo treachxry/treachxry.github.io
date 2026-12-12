@@ -1,11 +1,11 @@
 import {z} from "zod";
 import {contentJson, OpenAPIRoute} from "chanfana";
 import {AppContext} from "@/models/AppContext";
-import {SyncDbModel} from "bll/models/sync/SyncDbModel";
 import {requestSchema} from "@/functions/schemas";
 import {IQueryRequest, IQueryResult} from "@v-grid/core";
-import {IRepository, useRepository} from "@/composables/useRepository";
+import {IRepository, RepositoryBase} from "@/repositories/RepositoryBase";
 import {StoryDbModel} from "bll/models/story/StoryDbModel";
+import {getConfiguration} from "bll/configuration/grid";
 
 export class ReadSync extends OpenAPIRoute {
     schema = {
@@ -18,7 +18,7 @@ export class ReadSync extends OpenAPIRoute {
         const {body} = await this.getValidatedData<typeof this.schema>();
         const request: IQueryRequest = body as IQueryRequest;
 
-        const repo: IRepository<StoryDbModel> = useRepository('Sync', c.env.profile);
+        const repo: IRepository<StoryDbModel> = new RepositoryBase(getConfiguration().getGrid('Sync')!, c.env.profile);
         const results: IQueryResult<StoryDbModel> = await repo.read(request);
 
         return c.json(results);

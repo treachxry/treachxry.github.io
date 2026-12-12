@@ -1,6 +1,8 @@
 <script setup lang="ts">
     import {Project} from "@/models/Project.ts";
     import ProjectCard from "@/pages/coding/ProjectCard.vue";
+    import NavigationLinks from "@/components/layout/NavigationLinks.vue";
+    import LayoutPages from "@/components/layout/LayoutPages.vue";
 
     const projects: Project[] = [
         {
@@ -19,22 +21,15 @@
 </script>
 
 <template>
-    <div class="flex flex-col gap-4">
-        <div class="card">
+    <layout-pages>
+        <div>
             <h2 class="section-title">My coding projects</h2>
-            <div class="section-body">
-                <p>I be doing some coding too.</p>
-                <a class="link text-secondary" href="https://github.com/treachxry" target="_blank">
-                    Check out my GitHub profile >
-                </a>
+            <div>
+                <div v-for="(project, i) in projects">
+                    <hr v-if="i" class="my-4 opacity-20"/>
+                    <project-card :project="project"/>
+                </div>
             </div>
         </div>
-
-        <div class="card">
-            <div v-for="(project, i) in projects">
-                <hr v-if="i" class="my-4 opacity-20"/>
-                <project-card :project="project"/>
-            </div>
-        </div>
-    </div>
+    </layout-pages>
 </template>

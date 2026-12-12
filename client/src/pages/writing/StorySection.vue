@@ -3,7 +3,7 @@
     import {useApiClient} from "@/composables/useApiClient";
     import StoryCard from "@/pages/writing/StoryCard.vue";
     import {StoryPhase} from "bll/models/story/StoryPhase.ts";
-    import PageView from "@/components/ui/PageView.vue";
+    import PaginationView from "@/components/ui/PaginationView.vue";
     import {StoryViewModel} from "bll/models/story/StoryViewModel.ts";
 
     const phases: string[] = [
@@ -18,6 +18,8 @@
 
     const api = useApiClient();
     const {data} = await api.GET('/api/stories');
+
+    await new Promise((resolve) => setTimeout((_: any) => resolve(_), 5000));
 
     const stories = computed(getStories);
     const pageSize = 5;
@@ -53,7 +55,7 @@
 </script>
 
 <template>
-    <page-view
+    <pagination-view
         :data="stories"
         :page-size="pageSize"
         :disabled="stories.length <= pageSize"
@@ -66,5 +68,5 @@
                 </div>
             </div>
         </template>
-    </page-view>
+    </pagination-view>
 </template>
