@@ -1,0 +1,1 @@
+import{d as e,n as t,x as n,y as r}from"./index-yDAmAkSd.js";var i={},a={class:`flex flex-col gap-10 py-10 px-4 sm:px-8 transition-all`};function o(t,i){return r(),e(`div`,a,[n(t.$slots,`default`)])}var s=t(i,[[`render`,o]]);export{s as t};
