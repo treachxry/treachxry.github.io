@@ -1,1 +1,0 @@
-import{S as e,b as t,f as n,l as r,n as i}from"./index-DS95NtOL.js";var a={},o={class:`max-w-180 mx-auto`},s={class:`flex flex-col gap-10 py-10 px-4 sm:px-8 transition-all`};function c(i,a){return t(),n(`div`,o,[r(`div`,s,[e(i.$slots,`default`)])])}var l=i(a,[[`render`,c]]);export{l as t};
