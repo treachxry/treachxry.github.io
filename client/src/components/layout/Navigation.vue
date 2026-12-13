@@ -3,7 +3,7 @@
     import {ArrowLeftIcon, MenuIcon} from "@lucide/vue";
     import NavigationLinks from "@/components/layout/NavigationLinks.vue";
 
-    const mediaQuery = window.matchMedia("(width <= 720px)");
+    const mediaQuery = window.matchMedia("(width < 720px)");
     const isMobileNavigation = ref(mediaQuery.matches);
     const navigationOpen = ref(false);
 
@@ -14,8 +14,8 @@
 </script>
 
 <template>
-    <div class="mt-4 flex justify-center relative">
-        <div class="link-container-top max-w-180 w-full border-b border-primary text-primary" :class="{'justify-between': isMobileNavigation}">
+    <div class="max-w-180 mx-auto sticky top-0 bg-base-200">
+        <div class="link-container-top w-full border-b border-primary text-primary relative pt-4 transition-all" :class="{'justify-between py-2!': isMobileNavigation}">
             <router-link to="/" class="nav-link">
                 <arrow-left-icon/>
                 <span>Homepage</span>
@@ -34,19 +34,3 @@
         </div>
     </div>
 </template>
-
-<style>
-    @reference "@/assets/style.css";
-
-    .desktop-navigation .router-link-active {
-        @apply relative;
-
-        &::after {
-            @apply content-[""] absolute inset-0 border-3 border-transparent border-b-primary transition-all pointer-events-none;
-        }
-
-        &:hover::after {
-            @apply bottom-0.5;
-        }
-    }
-</style>

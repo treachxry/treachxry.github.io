@@ -1,7 +1,6 @@
 <script setup lang="ts">
     import {Project} from "@/models/Project.ts";
     import ProjectCard from "@/pages/coding/ProjectCard.vue";
-    import NavigationLinks from "@/components/layout/NavigationLinks.vue";
     import LayoutPages from "@/components/layout/LayoutPages.vue";
 
     const projects: Project[] = [

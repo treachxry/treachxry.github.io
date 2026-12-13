@@ -19,7 +19,7 @@ export default defineConfig(({mode}) => {
             tailwindcss(),
             imagetools({
                 removeMetadata: true,
-                include: /^[^?]+\.(heif|jpeg|jpg|png|webp)(\?.*)?$/,
+                include: /^[^?]+\.(jpeg|jpg|png|webp)(\?.*)?$/,
                 defaultDirectives: () => new URLSearchParams('format=webp&quality=90')
             })
         ],
@@ -31,7 +31,6 @@ export default defineConfig(({mode}) => {
             }
         },
         define: {
-            __BUILD_DATE__: Date.now(),
             __API_URL__: JSON.stringify(isDev ? 'http://localhost:8787' : 'https://profile.treachery.workers.dev')
         }
     }

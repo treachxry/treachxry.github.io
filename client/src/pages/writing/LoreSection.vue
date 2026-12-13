@@ -14,8 +14,6 @@
         return models.value.find(m => m.key === activeKey.value);
     })
 
-    await new Promise((resolve) => setTimeout((_: any) => resolve(_), 5000));
-
     function openItem(key: string | undefined = undefined) {
         activeKey.value = key;
     }

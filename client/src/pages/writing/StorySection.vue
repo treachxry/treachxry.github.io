@@ -19,10 +19,8 @@
     const api = useApiClient();
     const {data} = await api.GET('/api/stories');
 
-    await new Promise((resolve) => setTimeout((_: any) => resolve(_), 5000));
-
     const stories = computed(getStories);
-    const pageSize = 5;
+    const pageSize = 2;
 
     function getStories(): StoryViewModel[] {
         if(data === undefined) {

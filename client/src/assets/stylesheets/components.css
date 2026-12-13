@@ -3,10 +3,10 @@
 }
 
 .button {
-    @apply border border-base-content/20 px-4 py-1 bg-base-300 rounded-sm transition-all outline-0;
+    @apply border border-primary text-primary px-4 py-1 bg-base-300 transition-all outline-0;
 
     &:hover, &:focus-visible {
-        @apply border-primary bg-base-200;
+        @apply bg-primary text-primary-content translate-y-0.5;
     }
 }
 
@@ -23,7 +23,7 @@
 }
 
 .nav-link {
-    @apply select-none flex gap-3 px-3 h-10 items-center transition-all text-nowrap cursor-pointer;
+    @apply select-none inline-flex gap-3 px-3 h-10 items-center transition-all text-nowrap cursor-pointer;
 
     img, svg {
         @apply p-0.5 w-[1lh];
@@ -31,6 +31,49 @@
 
     &:hover {
         @apply opacity-80;
+    }
+}
+
+.desktop-navigation .router-link-active {
+    @apply relative;
+
+    &::after {
+        @apply content-[""] absolute inset-0 border-3 border-transparent border-b-primary transition-all pointer-events-none;
+    }
+
+    &:hover::after {
+        @apply bottom-0.5;
+    }
+}
+
+.preview-image {
+    @apply size-25 absolute inset-4 overflow-hidden overflow-y-auto;
+    @apply flex items-start justify-center z-10 border border-base-content;
+
+    transition: width 300ms ease, height 300ms ease, border-color 150ms ease;
+
+    &.active {
+        height: calc(100% - 2rem);
+        width: calc(100% - 2rem);
+        border: 0;
+    }
+}
+
+.markdown-content {
+    h2 {
+        @apply text-lg;
+    }
+
+    h2:not(:first-of-type) {
+        @apply border-t border-base-content/30 pt-3 mt-3;
+    }
+
+    h3, h4, h5, h6 {
+        @apply mt-4;
+    }
+
+    p {
+        @apply my-1.5;
     }
 }
 

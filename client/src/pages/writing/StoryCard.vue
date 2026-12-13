@@ -23,14 +23,16 @@
 
         <div class="flex gap-1.5 flex-col xs:flex-row items-start xs:items-center">
             <div class="flex flex-wrap gap-1.25 me-auto">
-                <span v-for="tag in story.tags" class="text-nowrap px-1.25 rounded-sm text-base-content/80 bg-base-content/10 text-[15px]">
+                <span v-for="tag in story.tags" class="text-nowrap px-1.25 rounded-sm text-primary/80 bg-primary/10 text-[15px]">
                     {{tag}}
                 </span>
             </div>
 
-            <a v-if="story.url" :href="story.url" class="link text-primary text-nowrap p-1 -m-1" target="_blank">
-                read on AO3 >
-            </a>
+            <span v-if="story.url" class="link-container-left">
+                <a :href="story.url" class="nav-link text-primary text-nowrap p-1 -m-1" target="_blank">
+                    read on AO3 >
+                </a>
+            </span>
             <span v-else class="text-base-content/50 text-[15px]">
                 To be published...
             </span>
