@@ -1,1 +1,0 @@
-import{S as e,b as t,f as n,n as r}from"./index-DLUONR4G.js";var i={},a={class:`flex flex-col gap-10 py-10 px-4 sm:px-8 transition-all`};function o(r,i){return t(),n(`div`,a,[e(r.$slots,`default`)])}var s=r(i,[[`render`,o]]);export{s as t};
