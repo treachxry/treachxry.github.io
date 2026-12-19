@@ -1,5 +1,5 @@
 import {StoryTotals} from "./StoryTotals";
-import {StoryPhase} from "models/story/StoryPhase";
+import {StoryPhase} from "./StoryPhase";
 
 export interface StoryData {
     id: number

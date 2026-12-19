@@ -1,12 +1,11 @@
 import {z} from "zod";
 import {contentJson, OpenAPIRoute} from "chanfana";
-import {AppContext} from "@/models/AppContext";
 import {UserDbModel} from "bll/models/user/UserDbModel";
 import {LoginResponseModel} from "bll/models/user/LoginResponseModel";
 import {SessionClaims} from "@/models/SessionClaims";
 import {verifyPassword} from "@/functions/password";
 import {signSession} from "@/functions/jwt";
-import {setSessionCookie, TOKEN_LIFETIME_SECONDS} from "@/functions/middleware";
+import {setSessionCookie} from "@/functions/middleware";
 
 export class Login extends OpenAPIRoute {
     schema = {
@@ -58,7 +57,7 @@ export class Login extends OpenAPIRoute {
                 const claims: SessionClaims = {
                     username: user.username,
                     issuedAt: now,
-                    expiresAt: now + TOKEN_LIFETIME_SECONDS,
+                    expiresAt: now + c.env.TOKEN_LIFETIME_SECONDS,
                     startedAt: now
                 };
 

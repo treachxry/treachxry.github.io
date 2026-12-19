@@ -1,4 +1,13 @@
-import {TrackBearResponse} from "@/models/TrackBearResponse";
+export interface TrackBearResponse<T> {
+    success: boolean
+    error?: ErrorMessage
+    data?: T
+}
+
+export interface ErrorMessage {
+    code: string
+    message: string
+}
 
 export function useTrackBearApi(token: string) {
     async function sendRequest<T>(path: string, init: RequestInit = {}): Promise<TrackBearResponse<T>> {

@@ -5,7 +5,7 @@
 
 <template>
     <error-boundary>
-        <transition>
+        <transition name="fade">
             <suspense timeout="0">
                 <slot/>
                 <template #fallback>

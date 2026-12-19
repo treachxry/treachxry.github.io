@@ -34,7 +34,9 @@ export async function signSession(claims: SessionClaims, secret: string): Promis
 export async function verifySession(token: string, secret: string): Promise<SessionClaims | null> {
     const parts = token.split(".");
 
-    if(parts.length !== 3) return null;
+    if(parts.length !== 3) {
+        return null;
+    }
 
     const [header, payload, sig] = parts;
 
@@ -46,7 +48,9 @@ export async function verifySession(token: string, secret: string): Promise<Sess
         new TextEncoder().encode(`${header}.${payload}`)
     );
 
-    if(!valid) return null;
+    if (!valid) {
+        return null;
+    }
 
     let claims: SessionClaims;
 
@@ -57,8 +61,11 @@ export async function verifySession(token: string, secret: string): Promise<Sess
         return null;
     }
 
-    const now = Math.floor(Date.now() / 1000);
-    if(claims.expiresAt < now) return null;
+    const now: number = Math.floor(Date.now() / 1000);
+
+    if(claims.expiresAt < now) {
+        return null;
+    }
 
     return claims;
 }

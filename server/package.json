@@ -11,12 +11,12 @@
   "dependencies": {
     "@v-grid/core": "^0.3.0",
     "chanfana": "^3.3.0",
-    "hono": "^4.12.0",
+    "hono": "^5.0.3",
     "zod": "^4.4.0"
   },
   "devDependencies": {
     "@types/node": "^26.1.0",
     "typescript": "^6.0.0",
-    "wrangler": "^4.120.0"
+    "wrangler": "^4.176.0"
   }
 }

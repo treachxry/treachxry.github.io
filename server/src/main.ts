@@ -9,23 +9,27 @@ import {ReadSync, UpdateSync} from "@/endpoints/admin/sync";
 import {DeleteLore, ReadLore, CreateLore, UpdateLore} from "@/endpoints/admin/lore";
 import {DeleteStory, ReadStories, UpdateStory} from "@/endpoints/admin/story";
 import {DeleteTag, ReadTags, CreateOrUpdateTag} from "@/endpoints/admin/tags";
-import {AppContext} from "@/models/AppContext";
 
 const app = createApp();
 
-app.route('/api/admin', createAdminRouter());
-app.route('/api/auth', createAuthRouter());
+app.route('/admin', createAdminRouter());
+app.route('/auth', createAuthRouter());
 
 export default app;
 
 function createApp() {
     const router = useRouter({
-        docs_url: '/'
+        docs_url: '/',
+        base: '/api'
     });
 
     router
-        .get('/api/lore', Lore)
-        .get('/api/stories', Stories)
+        .get('lore', Lore)
+        .get('stories', Stories);
+
+    router.get('ddd', (c: AppContext) => {
+
+    })
 
     return router;
 }

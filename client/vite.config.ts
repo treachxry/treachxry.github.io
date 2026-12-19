@@ -5,7 +5,12 @@ import vue from "@vitejs/plugin-vue";
 import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig(({mode}) => {
-    const isDev = mode === 'development';
+    const isDev: boolean = mode === 'development';
+
+    const appSettings: AppSettings = {
+        isDebug: isDev,
+        apiUrl: isDev ? 'http://localhost:8787' : 'https://profile.treachery.workers.dev'
+    };
 
     return {
         base: '/',
@@ -31,7 +36,7 @@ export default defineConfig(({mode}) => {
             }
         },
         define: {
-            __API_URL__: JSON.stringify(isDev ? 'http://localhost:8787' : 'https://profile.treachery.workers.dev')
+            __APP_SETTINGS__: JSON.stringify(appSettings)
         }
     }
 })

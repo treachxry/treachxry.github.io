@@ -1,5 +1,9 @@
 import {FilterType, IFilter, IGridConfiguration, ISort, SortDirection} from "@v-grid/core";
-import {SqlWithParameters} from "@/models/SqlWithParameters";
+
+export interface SqlWithParameters {
+    sql: string
+    parameters: string[]
+}
 
 export function useSqlBuilder(config: IGridConfiguration) {
     function getSelectExpression(): SqlWithParameters {

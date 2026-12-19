@@ -18,5 +18,11 @@
       ],
     "secrets": {
       "required": ["TRACKBEAR_API_KEY", "JWT_SECRET"]
+    },
+    "vars": {
+      "SYNC_INTERVAL_SECONDS": 3600,
+      "TOKEN_LIFETIME_SECONDS": 86400,
+      "TOKEN_REFRESH_SECONDS": 3600,
+      "SESSION_LIFETIME_SECONDS": 86400
     }
 }

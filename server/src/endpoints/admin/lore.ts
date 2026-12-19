@@ -1,8 +1,7 @@
 import {z} from "zod";
 import {contentJson, OpenAPIRoute} from "chanfana";
-import {AppContext} from "@/models/AppContext";
 import {IQueryRequest, IQueryResult} from "@v-grid/core";
-import {IRepository, RepositoryBase} from "@/repositories/RepositoryBase";
+import {IRepository, RepositoryCrudBase} from "@/repositories/RepositoryCrudBase";
 import {StoryDbModel} from "bll/models/story/StoryDbModel";
 import {requestSchema} from "@/functions/schemas";
 import {getConfiguration} from "bll/configuration/grid";
@@ -18,7 +17,7 @@ export class ReadLore extends OpenAPIRoute {
         const {body} = await this.getValidatedData<typeof this.schema>();
         const request: IQueryRequest = body as IQueryRequest;
 
-        const repo: IRepository<StoryDbModel> = new RepositoryBase(getConfiguration().getGrid('Lore')!, c.env.profile);
+        const repo: IRepository<StoryDbModel> = new RepositoryCrudBase(getConfiguration().getGrid('Lore')!, c.env.profile);
         const results: IQueryResult<StoryDbModel> = await repo.read(request);
 
         return c.json(results);

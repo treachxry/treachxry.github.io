@@ -1,6 +1,5 @@
 import {z} from "zod";
 import {contentJson, OpenAPIRoute} from "chanfana";
-import {AppContext} from "@/models/AppContext";
 
 export class Me extends OpenAPIRoute {
     schema = {

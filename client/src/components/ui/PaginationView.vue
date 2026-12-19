@@ -2,10 +2,9 @@
     import {computed, ref} from "vue";
     import PaginationButton from "@/components/ui/PaginationButton.vue";
 
-    const {data, pageSize = 10, disabled = false} = defineProps<{
+    const {data, pageSize = 10} = defineProps<{
         data: T[],
         pageSize?: number
-        disabled?: boolean
     }>();
 
     defineSlots<{
@@ -74,7 +73,7 @@
 
 <template>
     <div>
-        <div v-if="!disabled" class="flex items-center justify-between gap-4" v-bind="$attrs">
+        <div v-if="pageCount > 1" class="flex items-center justify-between gap-4" v-bind="$attrs">
             <div class="flex items-center gap-1.5">
                 <template v-for="(i, index) in displayedPages">
                     <pagination-button

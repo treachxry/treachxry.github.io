@@ -1,10 +1,10 @@
 <script setup lang="ts">
     import {computed} from "vue";
     import {useApiClient} from "@/composables/useApiClient";
-    import StoryCard from "@/pages/writing/StoryCard.vue";
     import {StoryPhase} from "bll/models/story/StoryPhase.ts";
-    import PaginationView from "@/components/ui/PaginationView.vue";
     import {StoryViewModel} from "bll/models/story/StoryViewModel.ts";
+    import StoryCard from "@/pages/writing/StoryCard.vue";
+    import PaginationView from "@/components/ui/PaginationView.vue";
 
     const phases: string[] = [
         StoryPhase.Finished,
@@ -17,10 +17,10 @@
     ];
 
     const api = useApiClient();
-    const {data} = await api.GET('/api/stories');
+    const data = await api.readStories();
 
     const stories = computed(getStories);
-    const pageSize = 2;
+    const pageSize = 5;
 
     function getStories(): StoryViewModel[] {
         if(data === undefined) {
@@ -53,17 +53,11 @@
 </script>
 
 <template>
-    <pagination-view
-        :data="stories"
-        :page-size="pageSize"
-        :disabled="stories.length <= pageSize"
-    >
+    <pagination-view :data="stories" :page-size="pageSize">
         <template #default="{data}">
-            <div>
-                <div v-for="(story, i) in data">
-                    <hr v-if="i || stories.length > pageSize" class="my-4 opacity-20"/>
-                    <story-card :story="story"/>
-                </div>
+            <div v-for="(story, i) in data">
+                <hr v-if="i || stories.length > pageSize" class="my-4 opacity-20"/>
+                <story-card :story="story"/>
             </div>
         </template>
     </pagination-view>

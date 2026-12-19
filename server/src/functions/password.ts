@@ -1,5 +1,7 @@
 function toHex(buf: ArrayBuffer): string {
-    return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
+    return [...new Uint8Array(buf)]
+        .map(b => b.toString(16).padStart(2, "0"))
+        .join("");
 }
 
 function fromHex(hex: string): Uint8Array {
@@ -33,13 +35,17 @@ async function deriveHash(password: string, salt: Uint8Array): Promise<string> {
 export async function hashPassword(password: string): Promise<{ hash: string; salt: string }> {
     const salt = crypto.getRandomValues(new Uint8Array(16));
     const hash = await deriveHash(password, salt);
-    return {hash, salt: toHex(salt.buffer as ArrayBuffer)};
+
+    return {
+        hash,
+        salt: toHex(salt.buffer as ArrayBuffer)
+    };
 }
 
 export async function verifyPassword(password: string, storedHashHex: string, storedSaltHex: string): Promise<boolean> {
     const attemptHash: string = await deriveHash(password, fromHex(storedSaltHex));
 
-    if(attemptHash.length !== storedHashHex.length) {
+    if (attemptHash.length !== storedHashHex.length) {
         return false;
     }
 

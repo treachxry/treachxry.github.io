@@ -1,5 +1,4 @@
 import {OpenAPIRoute} from "chanfana";
-import {AppContext} from "@/models/AppContext";
 import {LoreDbModel} from "bll/models/lore/LoreDbModel";
 import {LoreViewModel} from "bll/models/lore/LoreViewModel";
 
@@ -20,7 +19,7 @@ export class Lore extends OpenAPIRoute {
             WHERE L.[isActive] = 1
         `).all<any>();
 
-        const results: LoreViewModel[] = query.results.map(m => ({
+        const results: LoreViewModel[] = query.results.map((m: any) => ({
             ...m as LoreDbModel,
             links: JSON.parse(m.storyJson) ?? {}
         }));
