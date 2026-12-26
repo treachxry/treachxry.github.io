@@ -3,8 +3,9 @@
   "type": "module",
   "private": true,
   "scripts": {
-    "dev": "wrangler dev",
-    "deploy": "wrangler deploy",
+    "dev": "cf dev",
+    "build": "cf build",
+    "deploy": "cf deploy",
     "types": "wrangler types",
     "generate-schema": "npx chanfana -o ../bll/api/schema.json"
   },
@@ -16,6 +17,7 @@
   },
   "devDependencies": {
     "@types/node": "^26.1.0",
+    "cf": "^1.2.0",
     "typescript": "^6.0.0",
     "wrangler": "^4.176.0"
   }

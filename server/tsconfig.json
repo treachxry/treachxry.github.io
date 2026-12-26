@@ -16,7 +16,6 @@
   },
   "include": [
     "src",
-    "env.d.ts",
-    "worker-configuration.d.ts"
+    "env.d.ts"
   ]
 }

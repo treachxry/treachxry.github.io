@@ -1,9 +1,11 @@
 .cache
 .comments
-.env
+.env*
+!.env.example
 .idea
 .vscode
 .wrangler
+.cloudflare
 dist
 node_modules
 *.log

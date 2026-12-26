@@ -27,10 +27,6 @@ function createApp() {
         .get('lore', Lore)
         .get('stories', Stories);
 
-    router.get('ddd', (c: AppContext) => {
-
-    })
-
     return router;
 }
 

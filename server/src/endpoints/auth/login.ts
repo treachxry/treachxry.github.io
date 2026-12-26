@@ -12,7 +12,7 @@ export class Login extends OpenAPIRoute {
         request: {
             body: contentJson(z.object({
                 username: z.string().min(1).max(20),
-                password: z.string().min(8).max(40)
+                password: z.string().min(1).max(40)
             }))
         },
         response: {
