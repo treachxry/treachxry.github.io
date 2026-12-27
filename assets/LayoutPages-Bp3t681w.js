@@ -1,0 +1,1 @@
+import{S as e,b as t,f as n,l as r,n as i}from"./index-q_BKvnKe.js";var a={},o={class:`max-w-180 mx-auto`},s={class:`flex flex-col gap-10 py-10 px-4 sm:px-8 transition-all`},c=i(a,[[`render`,function(i,a){return t(),n(`div`,o,[r(`div`,s,[e(i.$slots,`default`)])])}]]);export{c as t};
